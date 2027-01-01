@@ -1237,7 +1237,7 @@
                     (case-lambda
                         (() (if (box? (%parameter index))
                                 (unbox (%parameter index))
-                                (converter init)))
+                                init))
                         ((val)
                             (if (eq? val get-parameter-box)
                                 (%parameter index)
@@ -1255,7 +1255,7 @@
                                             "<parameter>: expected zero or one arguments"))))
                         (val (full-error 'assertion-violation '<parameter> #f
                                 "<parameter>: expected zero or one arguments")))))
-                (%parameter index (box (converter init)))
+                (%parameter index (box init))
                 (%procedure->parameter parameter)
                 parameter))
 

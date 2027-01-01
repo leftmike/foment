@@ -18,7 +18,7 @@ endif
 CFLAGS += -c -Wall -DFOMENT_UNIX -std=c++2a
 
 CCDEBUG   := -ggdb -DFOMENT_DEBUG $(CFLAGS)
-CCRELEASE := $(CFLAGS)
+CCRELEASE := -O2 $(CFLAGS)
 CCPROFILE := -pg $(CCRELEASE)
 
 .PHONY: all

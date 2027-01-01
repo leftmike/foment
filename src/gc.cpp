@@ -375,8 +375,7 @@ static FHeader * AllocateObject(ulong_t tsz, FObject exc)
             FAssert((*oh & HEADER_FLAG_ETERNAL) == 0);
         }
     }
-    else
-//    if (oh == 0)
+    if (oh == 0)
     {
         FHeader * foh = BigFreeObjects;
         FHeader ** pfoh = &BigFreeObjects;
@@ -391,6 +390,20 @@ static FHeader * AllocateObject(ulong_t tsz, FObject exc)
             {
                 *pfoh = (FHeader *) *Slots(foh);
                 oh = foh;
+                break;
+            }
+            else if (bkt < FREE_OBJECTS && ftsz < tsz + FREE_OBJECTS * OBJECT_ALIGNMENT)
+            {
+                // A small object always uses the first big block; what is left of it is a small block.
+
+                FAssert(ftsz > tsz);
+
+                ulong_t rsz = ftsz - tsz;
+                *pfoh = (FHeader *) *Slots(foh);
+                *foh = InitHeader(rsz, FreeTag);
+                *Slots(foh) = FreeObjects[rsz / OBJECT_ALIGNMENT];
+                FreeObjects[rsz / OBJECT_ALIGNMENT] = foh;
+                oh = (FHeader *) (((char *) foh) + rsz);
                 break;
             }
             else if (ftsz >= tsz + FREE_OBJECTS * OBJECT_ALIGNMENT)

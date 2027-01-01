@@ -296,6 +296,14 @@
 (prompt ">")
 (check-equal ">" (prompt))
 
+(define doubled (make-parameter 10 (lambda (x) (* x 2))))
+
+(check-equal 20 (doubled))
+(check-equal 10 (parameterize ((doubled 5)) (doubled)))
+(check-equal 20 (doubled))
+(doubled 7)
+(check-equal 14 (doubled))
+
 (define (f n) (number->string n (radix)))
 
 (check-equal "1010" (f 10))
